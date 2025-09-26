@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Website Layout</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+    }
+
+    header {
+      background-color: #333;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #444;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      display: flex;
+      padding: 20px;
+    }
+
+    .main {
+      flex: 3;
+      padding: 20px;
+      background-color: white;
+      margin-right: 20px;
+    }
+
+    .sidebar {
+      flex: 1;
+      padding: 20px;
+      background-color: #e0e0e0;
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    h2, h3 {
+      color: #333;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Simple Website</h1>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <div class="container">
+    <div class="main">
+      <div class="section">
+        <h2>Welcome!</h2>
+        <p>This is a simple web page layout using HTML and internal CSS. The layout includes a header, navigation, main content area, sidebar, and footer.</p>
+      </div>
+
+      <div class="section">
+        <h2>About Us</h2>
+        <p>We are a passionate team of web developers who create clean and responsive websites for all devices. Our goal is to build user-friendly and visually appealing websites.</p>
+      </div>
+
+      <div class="section">
+        <h2>Our Services</h2>
+        <ul>
+          <li>Web Design</li>
+          <li>Frontend Development</li>
+          <li>Backend Integration</li>
+          <li>SEO Optimization</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>Contact Information</h2>
+        <p>Email: support@example.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Address: 123, Main Street, Chennai, India</p>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+
+      <h3>Latest News</h3>
+      <p>✔ New service launch next week!</p>
+      <p>✔ Website updated on June 2025.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 My Website. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

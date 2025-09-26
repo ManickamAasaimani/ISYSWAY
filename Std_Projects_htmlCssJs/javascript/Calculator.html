@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f5f5f5;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .calculator {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      width: 320px;
+    }
+
+    .display {
+      background: #444;
+      color: white;
+      font-size: 2rem;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: right;
+      margin-bottom: 20px;
+      user-select: none;
+      overflow-x: auto;
+      min-height: 50px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    button {
+      padding: 20px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      box-shadow: 0 3px #999;
+      color: white;
+      background-color: #333;
+      user-select: none;
+    }
+
+    button:active {
+      box-shadow: none;
+      transform: translateY(2px);
+    }
+
+    button.operator {
+      background-color: #ff9500;
+      color: white;
+    }
+
+    button.operator:active {
+      background-color: #e08900;
+    }
+
+    button.clear {
+      background-color: #d32f2f;
+    }
+
+    button.clear:active {
+      background-color: #b72b2b;
+    }
+
+    button.equal {
+      background-color: #388e3c;
+      grid-column: span 2;
+    }
+
+    button.equal:active {
+      background-color: #2b6d2b;
+    }
+  </style>
+</head>
+<body>
+   
+
+  <div class="calculator">
+    
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+      <button class="clear" id="clear">C</button>
+      <button id="backspace">⌫</button>
+      <button class="operator" data-op="/">÷</button>
+      <button class="operator" data-op="*">×</button>
+
+      <button data-num="7">7</button>
+      <button data-num="8">8</button>
+      <button data-num="9">9</button>
+      <button class="operator" data-op="-">−</button>
+
+      <button data-num="4">4</button>
+      <button data-num="5">5</button>
+      <button data-num="6">6</button>
+      <button class="operator" data-op="+">+</button>
+
+      <button data-num="1">1</button>
+      <button data-num="2">2</button>
+      <button data-num="3">3</button>
+      <button class="equal" id="equals">=</button>
+
+      <button data-num="0" style="grid-column: span 2;">0</button>
+      <button data-num=".">.</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    const buttons = document.querySelectorAll('button');
+    let currentInput = '0';
+    let lastInput = '';
+    let resetNext = false;
+
+    function updateDisplay() {
+      display.textContent = currentInput;
+    }
+
+    function isOperator(char) {
+      return ['+', '-', '*', '/'].includes(char);
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const num = button.getAttribute('data-num');
+        const op = button.getAttribute('data-op');
+        const id = button.id;
+
+        if (id === 'clear') {
+          currentInput = '0';
+          resetNext = false;
+          updateDisplay();
+          return;
+        }
+
+        if (id === 'backspace') {
+          if (resetNext) {
+            currentInput = '0';
+            resetNext = false;
+          } else {
+            currentInput = currentInput.slice(0, -1) || '0';
+          }
+          updateDisplay();
+          return;
+        }
+
+        if (id === 'equals') {
+          try {
+            // Evaluate expression safely
+            const result = eval(currentInput);
+            currentInput = String(result);
+          } catch {
+            currentInput = 'Error';
+          }
+          resetNext = true;
+          updateDisplay();
+          return;
+        }
+
+        if (num !== null) {
+          if (resetNext) {
+            currentInput = num === '.' ? '0.' : num;
+            resetNext = false;
+          } else {
+            // Prevent multiple dots in one number segment
+            if (num === '.' && currentInput.endsWith('.')) return;
+            // If current input is 0, replace with new number except '.'
+            if (currentInput === '0' && num !== '.') {
+              currentInput = num;
+            } else {
+              currentInput += num;
+            }
+          }
+          updateDisplay();
+          return;
+        }
+
+        if (op !== null) {
+          if (resetNext) resetNext = false;
+
+          // Avoid two operators in a row - replace last if necessary
+          if (isOperator(currentInput.slice(-1))) {
+            currentInput = currentInput.slice(0, -1) + op;
+          } else {
+            currentInput += op;
+          }
+          updateDisplay();
+          return;
+        }
+      });
+    });
+
+    updateDisplay();
+  </script>
+
+</body>
+</html>
